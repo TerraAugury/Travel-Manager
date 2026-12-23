@@ -15,8 +15,10 @@ spends in which country. It is a web app that installs on a phone and also shows
 - **Today** with live delays and platforms, **Upcoming**, a **Map**, and **Days by country** against 183 days
 - Flights looked up by number, trains by station and date, or both typed by hand
 
+<img src=".github/desktop.png" alt="On a computer: a trip day by day, and beside it its map, nights and booking codes" width="762">
+
 <p>
-<img src=".github/trip.png" alt="A trip with a flight, a train and a hotel" width="250">
+<img src=".github/trip.png" alt="On a phone: the same trip with a flight, a train and a hotel" width="250">
 <img src=".github/map.png" alt="The map with the routes of a year" width="250">
 <img src=".github/days.png" alt="Days per country against 183 days" width="250">
 </p>
