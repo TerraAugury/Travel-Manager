@@ -53,6 +53,7 @@ npm run dev              # wrangler dev (local Worker + D1)
 npm run migrate:local    # wrangler d1 migrations apply --local
 npm run migrate:remote   # wrangler d1 migrations apply --remote
 npm run -s seed:admin    # prints SQL for wrangler d1 execute --file
+npm run seed:demo        # three made-up trips in the local database
 npm run lint             # node --check on all source files
 npm test                 # node --test
 npm run build            # lint + test

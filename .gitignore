@@ -68,6 +68,7 @@ venv/
 *.bak
 backups/
 !backend/migrations/*.sql
+!backend/src/cli/seed-demo.sql
 
 # ---- Runtime / temp ----
 tmp/

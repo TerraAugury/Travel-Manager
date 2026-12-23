@@ -44,6 +44,9 @@ npx wrangler d1 execute travel-manager --local --file admin.sql && rm admin.sql
 
 Open http://localhost:8788 and sign in. Later, start it with `./dev.sh`.
 
+The app is empty at first. To look around, `npm run seed:demo` in `backend/` adds three made-up trips, on
+your computer only. Run it again to put them back as they were; delete them in the app when you are done.
+
 ## Put it online
 
 You need a free [Cloudflare account](https://dash.cloudflare.com/sign-up). In `backend/`, after `npm ci`:

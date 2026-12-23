@@ -9,6 +9,7 @@
     "migrate:local": "wrangler d1 migrations apply travel-manager --local",
     "migrate:remote": "wrangler d1 migrations apply travel-manager --remote",
     "seed:admin": "node src/cli/seed-admin.js",
+    "seed:demo": "wrangler d1 execute travel-manager --local --file src/cli/seed-demo.sql",
     "lint": "find src test -name '*.js' | xargs -n1 -P4 node --check",
     "typecheck": "node -e \"console.log('No TypeScript files in backend; typecheck skipped.')\"",
     "test": "node --test",
