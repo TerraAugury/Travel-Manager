@@ -1,10 +1,11 @@
-const CACHE = "tm-ba1f0ab76f38";
+const CACHE = "tm-a1bd78294f26";
 const STATIC = [
+  "/apple-touch-icon.png",
   "/boot.css",
   "/calendar.css",
   "/days.css",
   "/icons/airplane.svg",
-  "/icons/apple-touch-icon.png",
+  "/icons/icon-512.png",
   "/icons/train.svg",
   "/",
   "/layout.css",
