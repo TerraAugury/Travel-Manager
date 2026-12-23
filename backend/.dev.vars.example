@@ -1,0 +1,14 @@
+# Wrangler local-dev secrets — copy this file to .dev.vars and fill in values.
+# .dev.vars is gitignored and is read automatically by `wrangler dev`.
+# In production, set each variable with: wrangler secret put <NAME>
+
+# Optional: AeroDataBox API key (via RapidAPI) for GET /flights/lookup?fn=XX123
+# Free tier: https://rapidapi.com/aedbx-aedbx/api/aerodatabox
+# Leave blank to disable AeroDataBox lookup locally.
+# AERODATABOX_API_KEY=your_rapidapi_key_here
+# FLIGHTERA_API_KEY=your_rapidapi_key_here
+
+# Optional: an email address or website, sent to Transitous with every train search, as its rules ask.
+# They also ask that the source code of the app is public: see https://transitous.org/api/
+# Leave it out to turn train search and live status off. Trains can still be added by hand.
+# TRANSITOUS_CONTACT=trains@example.com

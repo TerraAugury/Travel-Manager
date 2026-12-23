@@ -1,0 +1,8 @@
+name = "my-travel-manager" # your own; `--project-name` goes before it
+pages_build_output_dir = "."
+compatibility_date = "2026-03-04"
+
+# /api goes to the Worker of backend/, which has no public address: deploy that one first.
+[[services]]
+binding = "API"
+service = "travel-manager-api"

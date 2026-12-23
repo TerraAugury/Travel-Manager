@@ -1,0 +1,16 @@
+{
+  "name": "travel-manager-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "find src functions sw.js sw-register.js ../scripts/offline-list.mjs -name '*.*js' | xargs -n1 node --check",
+    "offline-list": "node ../scripts/offline-list.mjs",
+    "typecheck": "node -e \"console.log('No TypeScript files in frontend; typecheck skipped.')\"",
+    "test": "node --test test/*.test.js",
+    "build": "npm run lint && npm run test"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4"
+  }
+}

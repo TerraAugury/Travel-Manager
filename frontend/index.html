@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Travel Manager</title>
+  <link rel="stylesheet" href="./styles.css"/>
+  <link rel="stylesheet" href="./boot.css"/>
+  <link rel="stylesheet" href="./layout.css"/>
+  <link rel="stylesheet" href="./tripTiles.css"/>
+  <link rel="stylesheet" href="./overlays.css"/>
+  <link rel="stylesheet" href="./trains.css"/>
+  <link rel="stylesheet" href="./tripSide.css"/>
+  <link rel="stylesheet" href="./days.css"/>
+  <link rel="stylesheet" href="./upcomingToday.css"/>
+  <link rel="stylesheet" href="./calendar.css"/>
+  <link rel="stylesheet" href="./map.css"/>
+  <link rel="stylesheet" href="./vendor/leaflet.css"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="theme-color" content="#007aff"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Trips"/>
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+</head>
+<body>
+<section id="boot-panel" class="boot-wrap">
+  <div class="boot-card">
+    <img class="boot-logo" src="/icons/apple-touch-icon.png" alt="Travel Manager logo"/>
+    <h1 class="boot-title">Travel Manager</h1>
+    <p class="boot-subtitle">Restoring session...</p>
+  </div>
+</section>
+<section id="auth-panel" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">✈︎</div>
+    <h1 class="auth-title">Travel Manager</h1>
+    <form id="login-form" class="form-stack">
+      <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" required autocomplete="email"/></div>
+      <div class="field"><label for="login-password">Password</label><input id="login-password" type="password" required autocomplete="current-password"/></div>
+      <p id="login-status-msg" class="field-error hidden" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn-primary btn-full" style="margin-top:4px">Sign in</button>
+    </form>
+  </div>
+</section>
+<div id="app-panel" class="hidden">
+  <div class="app-shell">
+    <div id="offline-banner" class="offline-banner hidden" role="status">You are offline. Showing the trips saved on this device.</div>
+    <header class="topbar">
+      <span class="topbar-title">Travel Manager</span>
+      <details class="menu">
+        <summary class="btn btn-ghost btn-xs">Menu</summary>
+        <div class="menu-panel">
+          <p class="hint"><span id="user-line"></span> <span id="topbar-admin-badge" class="admin-badge hidden">Admin</span></p>
+          <button id="export-btn" class="menu-item admin-only-menu hidden" type="button">Export JSON</button>
+          <label class="menu-item admin-only-menu hidden">Import JSON<input id="import-file" type="file" accept="application/json" style="display:none"/></label>
+          <button id="settings-btn" class="menu-item" type="button">Settings</button>
+          <button id="logout-btn" class="menu-item" type="button">Sign out</button>
+        </div>
+      </details>
+    </header>
+    <nav class="tab-bar" aria-label="Screens">
+      <button class="tab-btn" data-screen="trips" type="button" aria-current="page"><span class="tab-icon"></span>Trips</button>
+      <button class="tab-btn" data-screen="daycount" type="button"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span>Days</button>
+      <button class="tab-btn" data-screen="upcoming" type="button"><span class="tab-icon"><svg class="icon-default" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><svg class="icon-active" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="m12 8 4 4-4 4"/></svg></span>Upcoming</button>
+      <button class="tab-btn" data-screen="today" type="button"><span class="tab-icon"><svg class="icon-default" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-4.35 7-10a7 7 0 1 0-14 0c0 5.65 7 10 7 10z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-active" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 3.4-2.3 6.3-5.5 7.2"/><path d="M12 2a7 7 0 0 0-7 7c0 3.4 2.3 6.3 5.5 7.2"/><circle cx="12" cy="9" r="3"/><path d="M12 16.5V22M9 22h6"/></svg></span>Today</button>
+      <button class="tab-btn" data-screen="map" type="button"><span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span>Map</button>
+      <button id="users-tab-btn" class="tab-btn hidden" data-screen="users" type="button"><span class="tab-icon"><svg class="icon-default" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg><svg class="icon-active" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21a8 8 0 0 0-8-8"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span>Users</button>
+    </nav>
+    <div class="screen-container">
+      <main id="screen-trips" class="screen active-screen trips-layout">
+        <div>
+          <header class="trip-head">
+            <div class="trip-switch"><h2 id="trip-title" class="screen-title">Trips</h2><select id="trip-select" aria-label="Show another trip"></select></div>
+            <details class="menu">
+              <summary class="btn btn-ghost" aria-label="Trip options"><span aria-hidden="true">⋯</span></summary>
+              <div class="menu-panel">
+                <button type="button" id="new-trip-btn" class="menu-item">New trip</button>
+                <button type="button" id="trip-share-btn" class="menu-item">Share trip</button>
+                <button type="button" id="trip-rename-btn" class="menu-item">Rename trip</button>
+                <button type="button" id="trip-merge-btn" class="menu-item">Merge trip</button>
+                <button type="button" id="trip-delete-btn" class="menu-item">Delete trip</button>
+                <label class="menu-item toggle-row">Show past trips<input id="show-past-trips" type="checkbox" role="switch"/></label>
+              </div>
+            </details>
+          </header>
+          <p class="trip-facts"><span id="trip-dates"></span> <span id="trip-events-summary"></span></p>
+          <form id="trip-form" class="new-trip-form hidden form-stack">
+            <div class="field"><label for="trip-name">Trip name</label><input id="trip-name" type="text" maxlength="120" required/></div>
+            <div class="btn-row"><button type="button" id="cancel-new-trip-btn" class="btn btn-ghost">Cancel</button><button type="submit" class="btn btn-primary">Create trip</button></div>
+          </form>
+          <div id="trip-add" class="trip-add"><button id="add-flight-btn" class="btn btn-tint" type="button" disabled>Add flight</button><button id="add-train-btn" class="btn btn-tint" type="button" disabled>Add train</button><button id="add-hotel-btn" class="btn btn-tint" type="button" disabled>Add hotel</button></div>
+          <div id="trip-events-list"></div>
+          <p id="trip-share-summary" class="hint hidden"></p>
+        </div>
+        <aside class="trip-side" aria-label="About this trip">
+          <div id="trip-side" class="hidden"><div id="trip-map" class="trip-map hidden" role="group"></div><div id="trip-side-facts"></div></div>
+          <details class="trip-stats">
+            <summary>All trips statistics</summary>
+            <div id="trip-stats-container"></div>
+            <div id="trip-pax-container"></div>
+            <p id="trip-details-empty" class="hint">Add flights, trains or hotels to start building your travel history.</p>
+          </details>
+        </aside>
+      </main>
+      <section id="screen-daycount" class="screen">
+        <div class="screen-body">
+          <h2 class="screen-title">Days by country</h2>
+          <div class="daycount-controls">
+            <div class="field"><label for="daycount-passenger">Passenger</label><select id="daycount-passenger"></select></div>
+            <button id="daycount-view-toggle" class="btn btn-text hidden" type="button">Calendar view</button>
+          </div>
+          <div id="daycount-year-list" class="chip-row" role="group" aria-label="Year"></div>
+          <p id="daycount-empty" class="hint"></p>
+          <div id="daycount-results"></div>
+        </div>
+      </section>
+      <section id="screen-upcoming" class="screen">
+        <h2 class="screen-title">Upcoming</h2>
+        <div class="field upcoming-filter"><label for="upcoming-passenger">Passenger</label><select id="upcoming-passenger"><option value="">All passengers</option></select></div>
+        <p id="upcoming-empty" class="hint">No upcoming flights or trains.</p>
+        <div id="upcoming-list"></div>
+      </section>
+      <section id="screen-today" class="screen">
+        <h2 class="screen-title">Today</h2>
+        <p id="today-summary" class="hint">Loading…</p>
+        <p id="today-news" class="visually-hidden" role="status"></p>
+        <p id="today-empty" class="hint hidden"></p>
+        <div id="today-flights"></div>
+      </section>
+      <section id="screen-map" class="screen">
+        <div class="screen-body">
+          <div id="map-filters" class="map-filters">
+            <div class="map-head"><h2 class="screen-title">Map</h2><button id="map-next-flight-btn" class="btn btn-text hidden" type="button">Next departure</button></div>
+            <div class="map-selects">
+              <div class="field"><label for="map-passenger">Passenger</label><select id="map-passenger"></select></div>
+              <div class="field"><label for="map-route">Route</label><select id="map-route"></select></div>
+            </div>
+            <div id="map-year-list" class="chip-row" role="group" aria-label="Year"></div>
+          </div>
+          <p id="map-empty" class="hint"></p>
+          <p id="map-warning" class="hint hidden"></p>
+          <div id="map-frame" class="map-frame hidden"><div class="map-stage">
+            <div id="map-canvas" class="map-canvas" role="region" aria-label="Map of flight and train routes"></div>
+            <div class="map-actions"><button id="map-badges-btn" class="btn map-action-btn" type="button">Hide badges</button><button id="map-fullscreen-btn" class="btn map-action-btn" type="button">Full screen</button></div>
+          </div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="trip-overlay" class="overlay hidden" aria-hidden="true"><div class="overlay-backdrop"></div><section class="overlay-card" role="dialog" aria-modal="true" aria-label="Rename trip" tabindex="-1">
+    <button type="button" id="close-trip-overlay" class="overlay-close-btn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="card-title">Rename trip</div>
+    <form id="trip-edit-form" class="form-stack">
+      <div class="field"><label for="trip-edit-name">Trip name</label><input id="trip-edit-name" type="text" maxlength="120" required/></div>
+      <div class="overlay-actions"><button type="button" class="btn btn-ghost" id="cancel-trip-btn">Cancel</button><button type="submit" class="btn btn-primary">Save name</button></div>
+    </form>
+</section></div>
+<div id="merge-overlay" class="overlay hidden" aria-hidden="true"><div class="overlay-backdrop"></div><section class="overlay-card" role="dialog" aria-modal="true" aria-label="Merge trip" tabindex="-1">
+    <button type="button" id="close-merge-overlay" class="overlay-close-btn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="card-title">Merge trip</div>
+    <form id="merge-form" class="form-stack">
+      <div class="field"><label for="merge-source">Trip to merge into this one</label><select id="merge-source" aria-describedby="merge-hint" required></select></div>
+      <p id="merge-hint" class="hint"></p>
+      <div class="overlay-actions"><button type="button" class="btn btn-ghost" id="cancel-merge-btn">Cancel</button><button type="submit" class="btn btn-primary">Merge trips</button></div>
+    </form>
+</section></div>
+<div id="settings-overlay" class="overlay hidden" aria-hidden="true">
+<div class="overlay-backdrop"></div>
+<section class="overlay-card" role="dialog" aria-modal="true" aria-label="Settings" tabindex="-1">
+<button type="button" id="close-settings-overlay" class="overlay-close-btn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<div class="card-title">Settings</div>
+<div class="form-stack">
+<div class="field"><label for="flight-provider-select">Flight data source</label><select id="flight-provider-select"><option value="aerodatabox">AeroDataBox (RapidAPI)</option><option value="flightera">Flightera</option></select></div>
+<p class="hint">Used to look up a flight number and to refresh a flight's status. The server needs a key for the source you choose.</p>
+<p id="lookup-quota" class="hint"></p>
+<p id="train-sources" class="hint"></p>
+</div></section></div>
+<div id="share-overlay" class="overlay hidden" aria-hidden="true"><div class="overlay-backdrop" data-share-overlay-close="1"></div><section class="overlay-card" role="dialog" aria-modal="true" aria-label="Share trip" tabindex="-1">
+    <button type="button" id="close-share-overlay" class="overlay-close-btn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="card-title">Share trip</div>
+    <div class="form-stack">
+      <p class="hint">People you share with can edit the flights, trains and hotels.</p>
+      <fieldset><legend>What to share</legend><div class="choices"><label class="choice"><input id="share-scope-trip" type="radio" name="share-scope" checked/>This trip</label><label class="choice"><input id="share-scope-all" type="radio" name="share-scope"/>All my trips</label></div></fieldset>
+      <div class="field"><label for="share-email">Email of the person</label><div class="field-action"><input id="share-email" type="email" maxlength="255" placeholder="name@example.com"/><button type="button" id="share-submit-btn" class="btn btn-primary btn-xs">Share</button></div></div>
+      <div id="share-status" class="form-status" role="status"></div>
+      <div id="share-list" class="form-stack" role="group" aria-label="Shared with" tabindex="-1"></div>
+      <div class="overlay-actions"><button type="button" class="btn btn-ghost" id="cancel-share-btn">Close</button></div>
+    </div>
+</section></div>
+<script src="./vendor/leaflet.js"></script>
+<script src="./sw-register.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

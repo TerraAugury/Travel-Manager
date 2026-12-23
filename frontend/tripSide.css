@@ -1,0 +1,42 @@
+/* Beside a Trip from 900px: its map, its nights and its booking codes. See src/tripSide.js. */
+.trip-side {
+  position: sticky; top: var(--space-4); display: grid; gap: var(--space-6);
+  max-height: calc(100vh - 2 * var(--space-4)); overflow-y: auto; /* or its end only shows at the end of the page */
+  padding: 3px; margin: -3px; /* room for the focus outline */
+}
+#trip-side { display: grid; gap: var(--space-6); }
+#trip-side.hidden { display: none; }
+
+/* The light tiles turned dark. Lines and places lie above them, in the app's own colours. */
+.trip-map.leaflet-container { height: 300px; border-radius: var(--radius-lg); background: var(--bg-secondary); isolation: isolate; }
+.trip-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.45) brightness(1.05) contrast(0.86); }
+.trip-map .leaflet-control-attribution { background: rgba(28, 28, 30, 0.75); color: var(--text-secondary); }
+.trip-map .leaflet-control-attribution a { color: var(--text-secondary); }
+.trip-line { stroke: var(--text-link); stroke-linecap: round; }
+.trip-place { stroke: var(--bg-primary); fill: var(--text-primary); }
+
+#trip-side-facts { display: grid; gap: var(--space-6); }
+#trip-side-facts:empty { display: none; }
+#trip-side-facts h3 { margin: 0 0 var(--space-2); font-size: var(--font-size-subheadline); font-weight: 600; color: var(--text-secondary); }
+#trip-side-facts .hint { margin: 0; overflow-wrap: anywhere; }
+#trip-side-facts ul { display: grid; margin: 0; padding: 0; list-style: none; }
+
+.stay { padding: var(--space-2) 0; }
+.stay p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); margin: 0 0 var(--space-2); font-size: var(--font-size-subheadline); font-variant-numeric: tabular-nums; }
+.stay span { color: var(--text-secondary); }
+.stay b { font-weight: 600; color: var(--color-orange); }
+/* A bar as long as the stay: full where a hotel is booked, hollow where none is, orange where one is still to be found, thin on the way. */
+.nights { display: flex; align-items: center; gap: 3px; height: 12px; }
+.nights i { flex: 1 1 0; min-width: 6px; height: 100%; border-radius: 3px; }
+.nights .hotel { background: var(--accent-teal); }
+.nights .none { border: 1.5px dashed var(--text-secondary); }
+.nights .gap { border: 1.5px dashed var(--color-orange); }
+.nights .way { height: 2px; background: var(--line-soft-25); }
+
+.code-row { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 48px; border-top: 1px solid var(--separator); font-size: var(--font-size-subheadline); }
+.code-row strong { min-width: 72px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.code-row span { color: var(--text-secondary); overflow-wrap: anywhere; }
+
+@media (max-width: 899px) {
+  .trip-side { position: static; gap: 0; max-height: none; overflow: visible; }
+}

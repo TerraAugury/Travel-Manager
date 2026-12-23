@@ -1,0 +1,20 @@
+#screen-upcoming .screen-title,
+#screen-today .screen-title { margin-bottom: var(--space-2); }
+.upcoming-filter { max-width: 420px; margin-bottom: var(--space-4); }
+
+/* ── Today: live status under the times and below each pass ── */
+#screen-today > .hint { margin-bottom: var(--space-4); }
+.live-time { font-size: var(--font-size-caption); font-weight: var(--font-weight-subheadline-strong); font-variant-numeric: tabular-nums; }
+.live-time.late,
+.live-status.late { color: var(--status-late); }
+.live-time.early,
+.live-status.on-time { color: var(--status-on-time); }
+.live-status.cancelled { color: var(--status-cancelled); }
+.live-status { font-weight: var(--font-weight-subheadline-strong); }
+
+.live { padding: 0 var(--space-4) var(--space-3); font-size: var(--font-size-subheadline); color: var(--text-secondary); }
+.live p,
+.live ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin: 0 0 var(--space-1); padding: 0; list-style: none; }
+.live strong,
+.live .flight-time { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.today-refresh-btn[aria-disabled] { opacity: 0.45; cursor: default; }

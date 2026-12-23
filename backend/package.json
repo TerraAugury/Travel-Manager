@@ -1,0 +1,23 @@
+{
+  "name": "travel-manager-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 migrations apply travel-manager --local",
+    "migrate:remote": "wrangler d1 migrations apply travel-manager --remote",
+    "seed:admin": "node src/cli/seed-admin.js",
+    "lint": "find src test -name '*.js' | xargs -n1 -P4 node --check",
+    "typecheck": "node -e \"console.log('No TypeScript files in backend; typecheck skipped.')\"",
+    "test": "node --test",
+    "build": "npm run lint && npm run test"
+  },
+  "dependencies": {
+    "hono": "^4.6.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.69.0"
+  }
+}

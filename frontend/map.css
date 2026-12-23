@@ -1,0 +1,90 @@
+.map-filters { display: flex; flex-direction: column; gap: inherit; }
+.map-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.map-head .btn { margin: -4px 0; } /* or the map moves down when it appears */
+.map-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+
+/* The frame keeps the map's place on the page while the stage fills the screen. */
+.map-frame { position: relative; height: max(320px, 60vh); height: max(320px, 60svh); }
+.map-stage { position: absolute; inset: 0; }
+body.map-fullscreen { overflow: hidden; }
+body.map-fullscreen .map-stage { position: fixed; z-index: 150; } /* above the tab bar, below dialogs */
+
+.map-canvas {
+  z-index: 0;
+  height: 100%;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-map);
+}
+.map-canvas.leaflet-container { background: #aad3df; } /* the sea of the map tiles, beyond their edge */
+body.map-fullscreen .map-canvas { border: 0; border-radius: 0; }
+.map-actions {
+  position: absolute; z-index: 1;
+  top: 10px; right: 10px; left: 64px; /* clear of the zoom buttons */
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2);
+  pointer-events: none;
+}
+.map-action-btn { pointer-events: auto; padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--bg-secondary); color: var(--text-link); font-size: var(--font-size-footnote); box-shadow: var(--shadow-badge); }
+body.map-fullscreen .map-actions { top: calc(10px + var(--safe-top)); right: calc(10px + var(--safe-right)); left: calc(64px + var(--safe-left)); }
+body.map-fullscreen .map-canvas .leaflet-top { top: var(--safe-top); }
+body.map-fullscreen .map-canvas .leaflet-left { left: var(--safe-left); }
+body.map-fullscreen .map-canvas .leaflet-bottom { bottom: var(--safe-bottom); }
+body.map-fullscreen .map-canvas .leaflet-right { right: var(--safe-right); }
+.map-canvas.leaflet-container .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+
+.leaflet-container .leaflet-control-attribution {
+  background: var(--bar) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: var(--text-secondary) !important;
+  font-size: var(--font-size-caption);
+  border-radius: 10px 0 0 0;
+  border: 1px solid var(--separator);
+  margin: 0 !important;
+  padding: 4px 8px !important;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--text-secondary) !important;
+}
+
+/* Leaflet places a 50px box; the badge may be wider and stays centred on it. */
+.leaflet-marker-icon.route-count-icon { display: flex; align-items: center; justify-content: center; background: transparent; border: 0; }
+.route-count-badge {
+  flex: none;
+  min-width: 44px; min-height: 44px; padding: 6px 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--text-primary); color: var(--ink-on-light);
+  box-shadow: var(--shadow-badge);
+  white-space: nowrap;
+}
+
+.route-count-num {
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.route-count-sub {
+  font-size: var(--font-size-caption);
+  line-height: 1;
+  color: var(--ink-on-light-muted);
+}
+
+.map-current-badge {
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.map-current-badge .icon {
+  font-size: 16px;
+}

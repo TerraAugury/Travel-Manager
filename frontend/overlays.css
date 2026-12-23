@@ -1,0 +1,89 @@
+.overlay {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+@media (min-width: 600px) {
+  .overlay { align-items: center; }
+}
+
+.overlay-backdrop {
+  position: absolute; inset: 0;
+  background: var(--overlay);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.overlay-card {
+  position: relative; z-index: 1;
+  background: var(--bg-secondary);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 28px 20px calc(20px + var(--safe-bottom));
+  width: 100%; max-width: 560px; max-height: 88dvh;
+  overflow-y: auto; scroll-padding-bottom: calc(90px + var(--safe-bottom)); /* fields stay clear of the buttons */
+  box-shadow: var(--shadow-elevated);
+}
+@media (min-width: 600px) {
+  .overlay-card { border-radius: var(--radius-lg); }
+}
+
+.overlay-card:has(.overlay-actions) { padding-bottom: 0; }
+
+.overlay-card:focus { outline: none; } /* it holds the focus only so that Tab starts inside */
+
+.overlay-close-btn {
+  position: absolute; top: 14px; right: 14px;
+  width: 44px; height: 44px; border-radius: var(--radius-pill); border: none;
+  background: transparent; color: var(--text-secondary);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+}
+.overlay-close-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.overlay-close-btn:active { transform: scale(0.92); }
+
+/* Stays at the bottom of the dialog, above the home bar, while the content scrolls behind it. */
+.overlay-actions {
+  position: sticky; bottom: 0; z-index: 1;
+  display: flex; gap: 10px; justify-content: flex-end;
+  margin: 4px -20px 0; padding: 12px 20px calc(12px + var(--safe-bottom));
+  background: var(--bg-secondary); border-top: 1px solid var(--separator);
+}
+
+/* ── Forms ── */
+.overlay fieldset { display: grid; gap: var(--space-3); margin: 0; padding: 0; border: none; min-width: 0; }
+.overlay legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--font-size-subheadline); font-weight: var(--font-weight-subheadline-strong); }
+.lookup-row, .airport-row, .stay-row, .route { display: grid; gap: var(--space-3) var(--space-2); align-items: end; }
+.lookup-row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.lookup-row .btn { grid-column: 1 / -1; min-height: 48px; }
+.stay-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.airport-row { grid-template-columns: minmax(0, 1fr) 84px; }
+.route { gap: var(--space-5); margin: var(--space-2) 0; }
+@media (min-width: 600px) {
+  .lookup-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .lookup-row .btn { grid-column: auto; }
+  .route { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+.field-action { display: flex; gap: 8px; align-items: center; }
+.field-action input { flex: 1; min-width: 0; }
+.form-status { font-size: var(--font-size-subheadline); line-height: 1.35; overflow-wrap: anywhere; }
+.form-status:empty { margin-top: calc(-1 * var(--space-3)); } /* no second gap while there is no message */
+
+/* Names and options to tap: a native checkbox or radio button in a chip. --person comes from passengerPicker.js. */
+.choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.choice {
+  --on: var(--person, var(--text-link));
+  display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%;
+  min-height: 44px; padding: 0 var(--space-4) 0 var(--space-3); cursor: pointer;
+  border: 1px solid var(--separator); border-radius: var(--radius-pill); background: var(--bg-tertiary);
+  font-size: var(--font-size-subheadline); overflow-wrap: anywhere;
+}
+.choice input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--on); }
+.choice:has(:checked) { border-color: var(--on); background: color-mix(in srgb, var(--on) 12%, var(--bg-secondary)); color: var(--on); }
+.choice:has(:focus-visible) { outline: 2px solid var(--text-link); outline-offset: 2px; }
+.choice input:focus-visible { outline: none; }
+
+.share-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); overflow-wrap: anywhere; }
+.share-row .btn { flex: none; }
+#share-list:focus { outline: none; } /* it holds the focus only after a Remove */

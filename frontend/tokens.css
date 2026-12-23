@@ -1,0 +1,94 @@
+:root {
+  color-scheme: dark;
+  --bg-primary: #1c1c1e;
+  --bg-secondary: #2c2c2e;
+  --bg-tertiary: #3a3a3c;
+  --bg-elevated: #48484a;
+  --accent-blue: #0072e5; /* fills under white text only; blue text and icons use --text-link */
+  --accent-teal: #30b0c7;
+  --hotel-tint: rgba(48, 176, 199, 0.16); /* hotel cards, over --bg-primary */
+  --color-green: #30db5b;
+  --color-orange: #ffb340;
+  --color-red: #ff9088; /* text and icons */
+  --red-fill: #d92d20; /* under white text */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(235, 235, 245, 0.7);
+  --text-link: #6cb4ff; /* blue text and icons, focus rings */
+  --ink-on-light: #0f172a;
+  --ink-on-light-muted: rgba(15, 23, 42, 0.72);
+  --separator: rgba(255, 255, 255, 0.08);
+  --overlay: rgba(0, 0, 0, 0.5);
+  --bar: rgba(28, 28, 30, 0.85);
+  --accent-soft-15: rgba(0, 122, 255, 0.15);
+  --line-soft-25: rgba(255, 255, 255, 0.25);
+  --status-on-time: var(--color-green);
+  --status-late: var(--color-orange);
+  --status-cancelled: var(--color-red);
+  --person-1: #f5e34a;
+  --person-2: #c8b1ff;
+  --person-3: #bcf2e1;
+  --person-4: #ffa3d2;
+  --person-5: #a2f745;
+  --person-6: #ecc9a4;
+  --person-7: #4fd98a;
+  --person-8: #2ff5cc;
+  --country-palette-1: rgba(48, 176, 199, 0.3);
+  --country-palette-2: rgba(90, 140, 255, 0.3);
+  --country-palette-3: rgba(255, 149, 0, 0.25);
+  --country-palette-4: rgba(255, 69, 58, 0.25);
+  --country-palette-5: rgba(191, 90, 242, 0.25);
+  --country-palette-6: rgba(100, 210, 100, 0.25);
+  --country-palette-7: rgba(255, 214, 10, 0.25);
+  --country-palette-8: rgba(255, 100, 130, 0.25);
+  --country-palette-9: rgba(50, 200, 180, 0.25);
+  --country-palette-10: rgba(180, 140, 90, 0.25);
+  --country-palette-11: rgba(130, 180, 255, 0.25);
+  --country-palette-12: rgba(200, 100, 60, 0.25);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7c7cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-size-tab: 11px; /* tab labels only: nothing else goes below 12px */
+  --font-size-caption: 12px;
+  --font-size-footnote: 13px;
+  --font-size-subheadline: 15px;
+  --font-size-body: 17px;
+  --font-size-title3: 20px;
+  --font-size-title2: 22px;
+  --font-size-title1: 28px;
+  --font-weight-footnote: 400;
+  --font-weight-subheadline-strong: 600;
+  --font-weight-title3: 600;
+  --font-weight-title2: 700;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 100px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-map: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-badge: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --ease-default: ease-out;
+  --card-bg: var(--bg-secondary);
+  --border: var(--separator);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --accent-soft: rgba(0, 122, 255, 0.2);
+  --r-sm: var(--radius-sm);
+  --r-md: var(--radius-md);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --tabbar: calc(64px + var(--safe-bottom)); /* the tab bar and the space kept free for it */
+}
