@@ -58,12 +58,12 @@ beforeEach(async () => {
   await openApp();
 });
 
-for (const [id, value] of [["train-date", "2999-02-05"], ["train-after", "17:00"], ["train-from", "Bonn"]]) {
+for (const [id, value, said] of [["train-date", "2999-02-05", "Looking for trains…"], ["train-after", "17:00", "Looking for trains…"], ["train-from", "Bonn", ""]]) {
   test(`after ${id} changed, the trains of the search before cannot be chosen`, async () => {
     await search();
     assert.match(el("train-results").innerHTML, /ICE 175/);
     set(id, value);
-    assert.deepEqual([el("train-results").innerHTML, says()], ["", ""]);
+    assert.deepEqual([el("train-results").innerHTML, says()], ["", said]);
   });
 }
 

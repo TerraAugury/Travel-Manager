@@ -1,4 +1,4 @@
-const CACHE = "tm-a86e399d1baf";
+const CACHE = "tm-c072e746f272";
 const STATIC = [
   "/apple-touch-icon.png",
   "/boot.css",

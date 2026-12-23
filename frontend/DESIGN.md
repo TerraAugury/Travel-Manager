@@ -406,7 +406,7 @@ The app header is one quiet line: the app's name and the Menu (user, Admin badge
 | Under the days | `"Shared with …"`, a `.hint`, only when it is shared |
 | `⋯` menu | New trip, Share, Rename, Merge, Delete, Show past trips. Only the Owner sees Share, Rename, Merge and Delete, and Merge needs a second Trip of their own |
 | Add flight, Add train, Add hotel | Side by side, `.btn-tint` |
-| Add train | From, To, date and time. Stations are offered as buttons below the field, not in a `<datalist>`, which hides "Zürich HB" from "Zurich". Then the trains that were found as buttons, at least `56px` high. By hand is always one tap away, and opens by itself when a search fails. Credits Transitous and OpenStreetMap |
+| Add train | From, To, date and time. Stations are offered as buttons below the field, not in a `<datalist>`, which hides "Zürich HB" from "Zurich". Then the trains that were found as buttons, at least `56px` high. Another date or time after that searches again by itself; Enter there searches too. By hand is always one tap away, and opens by itself when a search fails. Credits Transitous and OpenStreetMap |
 | Statistics | A closed `<details>`, below everything else |
 
 **Beside the Trip, from 900px** (`tripSide.js`, `tripSide.css`): what a list by day cannot show. Phones do without. It stays in view while the days scroll.
