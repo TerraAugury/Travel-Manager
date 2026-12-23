@@ -115,6 +115,7 @@ input[role="switch"]:checked::after { transform: translateX(20px); }
   min-height: 44px;
   border-radius: var(--radius-pill);
   padding: 0 var(--space-4);
+  font-family: inherit;
   font-size: var(--font-size-footnote);
   font-weight: var(--font-weight-subheadline-strong);
   border: 1px solid var(--separator);

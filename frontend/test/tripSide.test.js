@@ -50,3 +50,21 @@ test("the orange number counts only what is still ahead", () => {
   assert.match(text(html), /7 nights, 3 without a hotel, 2 still without a hotel/);
   assert.match(html, /aria-label="2 nights with a hotel, 3 nights without a hotel, 2 nights still without a hotel"/);
 });
+
+test("with a Passenger chosen, the codes, nights and way back are theirs", () => {
+  const leg = (number, from, to, day, pnr, passengers) => ({ ...fly(number, from, to, day, pnr), passengers });
+  const legs = [leg("LH 1", "FRA", "BCN", "2027-10-08", "ANNA22", ["Anna"]), leg("LH 1", "FRA", "BCN", "2027-10-08", "BEN222", ["Ben"]), leg("LH 2", "BCN", "FRA", "2027-10-10", "BEN222", ["Ben"])];
+  const hotels = [{ ...hotel("2027-10-08", "2027-10-10", "Rambla", "HR-B"), passenger_names: ["Ben"] }, { ...hotel("2027-10-08", "2027-10-09", "Gracia", "HR-A"), passenger_names: ["Anna"] }];
+  const [anna, ben] = ["Anna", "Ben"].map((name) => text(sideHtml(legs, hotels, "2027-09-01", name)));
+  assert.match(anna, /No way back to Frankfurt yet: Anna .*1 night Booking codes ANNA22 .*HR-A/);
+  assert.doesNotMatch(anna, /BEN222|HR-B/);
+  assert.match(ben, /2 nights Booking codes BEN222 .*HR-B/);
+  assert.doesNotMatch(ben, /No way back|ANNA22|HR-A/);
+});
+
+test("a way back or a hotel without Passengers may be the chosen one's: nothing is said to be missing", () => {
+  const legs = [OUT, { ...BACK, passengers: [], pnr: "NOBODY" }, { ...OUT, passengers: ["Ben"] }];
+  const said = text(sideHtml(legs, [hotel("2027-10-08", "2027-10-15", "Rambla", "HR-1")], "2027-09-01", "Anna"));
+  assert.match(said, /7 nights Booking codes KLM678/);
+  assert.doesNotMatch(said, /No way back|without a hotel|NOBODY|HR-1/);
+});

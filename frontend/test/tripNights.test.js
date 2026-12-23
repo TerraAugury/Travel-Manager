@@ -151,3 +151,9 @@ test("a station typed by hand is found again under another spelling, but not und
   assert.deepEqual(missing(ride("St. Gallen", "Paris", "2027-07-03"), ride("Paris", "St. Moritz", "2027-07-10")), ["St. Gallen: Anna"]);
   assert.deepEqual(missing(ride("Bern", "Paris", "2027-07-03"), ride("Paris", "Bernau", "2027-07-10")), ["Bern: Anna"]);
 });
+
+test("for one person, the others still tell that they only joined on the way", () => {
+  const legs = [fly("ZRH", "JFK", "2027-03-01"), fly("JFK", "ZRH", "2027-03-07"), fly("JFK", "BOS", "2027-03-04", "2027-03-04", ["Ben"])];
+  const late = hotel("2027-03-06", "2027-03-07");
+  assert.deepEqual(staysOf(legs, [late], "Ben").map(({ from, to }) => [from, to]), [["2027-03-06", "2027-03-07"]]);
+});

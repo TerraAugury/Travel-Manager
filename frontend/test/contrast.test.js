@@ -34,7 +34,7 @@ const TAB_BAR = "--bg-secondary --bar"; // cards scroll behind it
 const on = (tint, ...below) => below.map((layer) => `${layer} ${tint}`);
 const COUNTRIES = Object.keys(tokens).filter((name) => name.startsWith("--country-palette-")); // calendar days
 const READABLE = {
-  "--text-primary": [PAGE, CARD, INNER, HOTEL, "--accent-blue", "--red-fill", ...on("--accent-soft-15", CARD), ...COUNTRIES.flatMap((tint) => on(tint, PAGE))],
+  "--text-primary": [PAGE, CARD, INNER, HOTEL, "--accent-blue", "--red-fill", "--bg-elevated", ...on("--accent-soft-15", CARD), ...COUNTRIES.flatMap((tint) => on(tint, PAGE))],
   "--text-secondary": [PAGE, CARD, INNER, HOTEL, TAB_BAR, "--bg-elevated"],
   "--text-link": [PAGE, CARD, INNER, HOTEL, ...on("--accent-soft-15", PAGE, CARD, INNER, TAB_BAR)],
   "--accent-teal": [HOTEL],
@@ -76,6 +76,13 @@ test("a chosen name or option in a form is readable, and its border and tick sta
     const [r, g, b, alpha] = colour(name);
     const ratio = contrast(colour(name), over([r, g, b, alpha * share], surface(CARD)));
     assert.ok(ratio >= 4.5, `${name}: ${ratio.toFixed(2)}`);
+  }
+});
+
+test("the chosen name above a Trip is readable on its filled pill", () => {
+  for (const person of [...PEOPLE, "--text-secondary"]) {
+    const ratio = contrast(colour("--ink-on-light"), over(colour(person), surface(PAGE)));
+    assert.ok(ratio >= 4.5, `${person}: ${ratio.toFixed(2)}`);
   }
 });
 

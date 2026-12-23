@@ -4,7 +4,7 @@ import { esc } from "./html.js";
 import { openOverlay } from "./overlay.js";
 import { buildTripSelectLabel } from "./render.js";
 import { saveForm } from "./saves.js";
-import { getState } from "./state.js";
+import { getState, setTripPassenger } from "./state.js";
 import { refreshTripShareSummary, summarizePerson } from "./tripShareSummary.js";
 
 // The Trips that can be merged into this one: only the Owner of both may do it.
@@ -55,6 +55,7 @@ export function createMergeActions({ api, runtime, requireOnline, clearEventEdit
       if (!agreed) return;
       await saveForm(form, "merge-overlay", tripId, () => api.mergeTrips(token, tripId, sourceId));
       clearEventEditors();
+      setTripPassenger(""); // or what came from the other Trip may not be listed
       await fullRefresh({ selectTripId: tripId });
       renderApp();
       await refreshTripShareSummary(getState().token, getState().selectedTripId, true);

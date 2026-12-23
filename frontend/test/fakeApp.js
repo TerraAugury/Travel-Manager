@@ -129,7 +129,7 @@ function reply(method, path, body) {
   if (kind !== "flights") return { items: [] };
   if (method === "GET") return { items: trip?.flights || [] };
   if (method === "POST") {
-    const row = { id: `saved${trip.flights.length}`, flight_number: body.flightNumber, passenger_names: [], created_at: "2026-01-01 08:00:00" };
+    const row = { id: `saved${trip.flights.length}`, flight_number: body.flightNumber, passenger_names: body.passengerNames || [], created_at: "2026-01-01 08:00:00" };
     trip.flights.push(row);
     return row;
   }

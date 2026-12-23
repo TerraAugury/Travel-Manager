@@ -98,6 +98,15 @@
 .trip-switch select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .trip-switch:has(select:focus-visible) { outline: 2px solid var(--text-link); outline-offset: 2px; }
 .trip-facts { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0 0 var(--space-1); font-size: var(--font-size-subheadline); color: var(--text-secondary); }
+/* Whose Trip to show. Only the chosen name is filled. On phones the line runs to the edge of the screen, so that a cut name shows there are more. */
+#trip-passengers { flex-wrap: wrap; margin-top: var(--space-2); }
+#trip-passengers .chip-button { background: transparent; color: var(--person, var(--text-secondary)); font-size: var(--font-size-subheadline); }
+#trip-passengers [aria-pressed="true"] { background: var(--person); border-color: transparent; color: var(--ink-on-light); }
+#trip-passengers [data-passenger=""][aria-pressed="true"] { background: var(--bg-elevated); color: var(--text-primary); }
+@media (max-width: 899px) {
+  #trip-passengers { flex-wrap: nowrap; margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); scroll-padding-inline: var(--space-4); scrollbar-width: none; }
+}
+#trip-events-list > .hint { margin-bottom: var(--space-4); }
 #trip-share-summary { margin-bottom: var(--space-4); }
 .new-trip-form { margin: var(--space-3) 0; max-width: 420px; }
 .new-trip-form .btn-row { justify-content: flex-end; }

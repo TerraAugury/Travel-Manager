@@ -3,6 +3,7 @@ import { renderAdminUsers } from "./adminUsers.js";
 import { ADD_BUTTONS } from "./offlineUi.js";
 import { syncPassengerPickers } from "./passengerPicker.js";
 import { renderTripEvents } from "./tripEventTiles.js";
+import { renderTripFilter, shownPassenger } from "./tripFilter.js";
 import { renderTripSide } from "./tripSide.js";
 import { renderTripHeader } from "./tripHeader.js";
 import { refreshTripShareSummary } from "./tripShareSummary.js";
@@ -46,6 +47,20 @@ function renderTripSelect(trips, selectedTripId) {
   });
 }
 
+// The heading, the Passengers to choose from, the days and the panel beside them: all that changes with the chosen Passenger.
+function renderSelectedTrip(actions) {
+  renderTripHeader();
+  renderTripFilter(() => renderSelectedTrip(actions));
+  if (getState().selectedTripId && !isTripLoading()) {
+    const trip = { ...getState(), passenger: shownPassenger() };
+    renderTripEvents(trip, actions);
+    return renderTripSide(trip);
+  }
+  renderTripSide(null);
+  const list = document.getElementById("trip-events-list");
+  if (list) list.innerHTML = getState().selectedTripId ? '<div class="tiles-empty">Loading…</div>' : "";
+}
+
 export function render(actions = {}) {
   const state    = getState();
   const bootPanel = document.getElementById("boot-panel");
@@ -77,7 +92,6 @@ export function render(actions = {}) {
   const showPastTripsToggle = document.getElementById("show-past-trips");
   if (showPastTripsToggle) showPastTripsToggle.checked = getShowPastTrips();
   renderTripSelect(getVisibleTrips(state.trips), state.selectedTripId);
-  renderTripHeader();
   syncPassengerPickers();
   const trip = state.trips.find((row) => row.id === state.selectedTripId);
   void refreshTripShareSummary(state.token, trip?.is_shared ? null : state.selectedTripId); // the Owner's own Shares
@@ -88,14 +102,7 @@ export function render(actions = {}) {
     if (button) button.disabled = !hasTrip;
   }
 
-  if (hasTrip && !isTripLoading()) {
-    renderTripEvents(state, actions);
-    renderTripSide(state);
-  } else {
-    renderTripSide(null);
-    const list = document.getElementById("trip-events-list");
-    if (list) list.innerHTML = hasTrip ? '<div class="tiles-empty">Loading…</div>' : "";
-  }
+  renderSelectedTrip(actions);
 
   renderAdminUsers();
 }

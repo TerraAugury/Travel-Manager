@@ -5,6 +5,7 @@ import { buildCityIndexFromAirportCoords, buildGreatCircleArcLatLngs, estimateAr
 import { routeOf } from "./insightsModules/mapPlaces.js";
 import { copyButton, copyClicked, count } from "./rows.js";
 import { toTrain } from "./train.js";
+import { isFor } from "./tripFilter.js";
 import { missingReturns, staysOf } from "./tripNights.js";
 
 const DAYS = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -37,12 +38,15 @@ export function bookingCodes(legs, hotels) {
   return [...codes].map(([code, what]) => ({ code, what: what.join(", ") }));
 }
 
-export function sideHtml(legs, hotels, today = todayDay()) {
-  const [stays, codes] = [staysOf(legs, hotels), bookingCodes(legs, hotels)];
+// passenger: whose nights, way back and codes, "" for everyone's. A hotel without Passengers may be theirs: they do not lack one.
+export function sideHtml(legs, allHotels, today = todayDay(), passenger = "") {
+  const hotels = allHotels.filter(({ passenger_names: names }) => !names?.length || isFor(passenger, names));
+  const codes = bookingCodes(legs.filter((leg) => isFor(passenger, leg.passengers)), hotels.filter((hotel) => isFor(passenger, hotel.passenger_names)));
+  const stays = staysOf(legs, hotels, passenger);
   // Without any hotel, people stay with friends or in a place of their own. What is over needs none.
   const gapsFrom = hotels.length ? today : "";
   const isOver = ![...legs.map((leg) => leg.arrivalDay || leg.day), ...hotels.map((hotel) => isoDay(hotel.check_out_date))].some((day) => day >= today);
-  const returns = isOver ? [] : missingReturns(legs);
+  const returns = isOver ? [] : missingReturns(legs, passenger);
   return `${returns.map(({ city, names }) => `<p class="hint">No way back to ${esc(city)} yet${names.length ? `: ${esc(names.join(", "))}` : ""}</p>`).join("")}
 ${stays.length ? `<section><h3>Nights</h3><ul>${stays.map((stay) => stayRow(stay, gapsFrom)).join("")}</ul></section>` : ""}
 ${codes.length ? `<section><h3>Booking codes</h3><ul>${codes.map(({ code, what }) => `<li class="code-row"><strong>${esc(code)}</strong> <span>${esc(what)}</span> ${copyButton(code, "Copy", `<span class="visually-hidden">${esc(code)} </span>`)}</li>`).join("")}</ul></section>` : ""}`;
@@ -97,7 +101,7 @@ function drawMap(legs) {
 
 let shown = null;
 let written = "";
-// trip: { flights, trains, hotels }, or null while there is none to show.
+// trip: { flights, trains, hotels, passenger }, or null while there is none to show.
 export function renderTripSide(trip) {
   shown = trip;
   const side = document.getElementById("trip-side");
@@ -106,9 +110,9 @@ export function renderTripSide(trip) {
   const hotels = trip?.hotels || [];
   side.classList.toggle("hidden", !wide.matches || !(legs.length || hotels.length));
   if (trip && !wide.matches) return;
-  drawMap(legs); // without a Trip: empties it, as the next User may be someone else
+  drawMap(legs.filter((leg) => isFor(trip?.passenger, leg.passengers))); // without a Trip: empties it, as the next User may be someone else
   const facts = document.getElementById("trip-side-facts");
-  const html = sideHtml(legs, hotels);
+  const html = sideHtml(legs, hotels, undefined, trip?.passenger);
   if (html !== written) facts.innerHTML = written = html; // or the focus would be lost on every redraw
   facts.onclick = (event) => copyClicked(eventElement(event));
 }

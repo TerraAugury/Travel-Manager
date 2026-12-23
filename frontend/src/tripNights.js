@@ -59,16 +59,16 @@ function nightsOf(legs, lastDay, note, others, hasHotel) {
   });
 }
 
-// The names in the Trip, each with their own legs. Without Passengers, a flight or train is everyone's.
-function legsByPerson(legs) {
+// The names in the Trip, or only `passenger`, each with their own legs. Without Passengers, a flight or train is everyone's.
+function legsByPerson(legs, passenger) {
   const names = new Set(legs.flatMap(({ passengers }) => passengers));
-  return [...(names.size ? names : [""])].map((name) => ({ name, theirs: legs.filter(({ passengers }) => !passengers.length || passengers.includes(name)) })).filter(({ theirs }) => theirs.length);
+  return [...(names.size ? names : [""])].map((name) => ({ name, theirs: legs.filter(({ passengers }) => !passengers.length || passengers.includes(name)) })).filter(({ name, theirs }) => theirs.length && (!passenger || name === passenger));
 }
 
 // [{ city, names }]: who does not end in the city where they started, by that city.
-export function missingReturns(allLegs) {
+export function missingReturns(allLegs, passenger = "") {
   const missing = new Map();
-  for (const { name, theirs } of legsByPerson(allLegs.filter(({ day }) => day).sort(compareFlights))) {
+  for (const { name, theirs } of legsByPerson(allLegs.filter(({ day }) => day).sort(compareFlights), passenger)) {
     const [start, last] = [end(theirs[0], "departure"), end(theirs.at(-1), "arrival")];
     if (start.name && last.name && !isSame(start, last)) missing.set(start.city, [...(missing.get(start.city) || []), ...(name ? [name] : [])]);
   }
@@ -76,13 +76,15 @@ export function missingReturns(allLegs) {
 }
 
 // [{ from, to, nights }], a stay per time away. nights: "hotel", "way" (in the air, on a train) or "none".
-export function staysOf(allLegs, hotels) {
+// passenger: only their time away, "" for everyone's. `allLegs` still has those of the others, who may tell where home is.
+export function staysOf(allLegs, hotels, passenger = "") {
   const legs = allLegs.filter(({ day }) => day).sort(compareFlights);
   const booked = hotels.map((hotel) => [isoDay(hotel.check_in_date), isoDay(hotel.check_out_date)]).filter(([from, to]) => from && to);
-  const lastDay = [...legs.map((leg) => leg.arrivalDay || leg.day), ...booked.map(([, to]) => to)].sort().at(-1);
+  const people = legsByPerson(legs, passenger);
+  const lastDay = [...people.flatMap(({ theirs }) => theirs).map((leg) => leg.arrivalDay || leg.day), ...booked.map(([, to]) => to)].sort().at(-1);
   const kinds = new Map();
   const covered = new Set(booked.flatMap(([from, to]) => nightsBetween(from, to)));
-  for (const { theirs } of legsByPerson(legs)) {
+  for (const { theirs } of people) {
     nightsOf(theirs, lastDay, (day, kind) => { if (kinds.get(day) !== "none") kinds.set(day, kind); }, legs.filter((leg) => !theirs.includes(leg)), (day) => covered.has(day));
   }
   for (const day of covered) kinds.set(day, "hotel");

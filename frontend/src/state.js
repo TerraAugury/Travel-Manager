@@ -12,6 +12,7 @@ const state = {
   trains: [],
   hotels: [],
   passengers: [],
+  tripPassenger: "", // the only one the Trips screen shows; see tripFilter.js
   showPastTrips: false,
   flightProvider: "aerodatabox",
   isBootstrapping: true
@@ -47,6 +48,7 @@ export function setToken(token) {
 }
 
 export function setUser(user) {
+  if (user?.id !== state.user?.id) state.tripPassenger = "";
   state.user = user || null;
 }
 
@@ -55,7 +57,7 @@ export function setBootstrapping(isBootstrapping) {
 }
 
 function clearSelection() {
-  Object.assign(state, { selectedTripId: null, flights: [], trains: [], hotels: [], passengers: [] });
+  Object.assign(state, { selectedTripId: null, flights: [], trains: [], hotels: [], passengers: [], tripPassenger: "" });
 }
 
 export function setTrips(trips) {
@@ -109,6 +111,10 @@ export function setHotels(hotels) {
 
 export function setPassengers(passengers) {
   state.passengers = Array.isArray(passengers) ? passengers : [];
+}
+
+export function setTripPassenger(name) {
+  state.tripPassenger = name;
 }
 
 export function isPastTrip(trip, referenceDate = todayDay()) {

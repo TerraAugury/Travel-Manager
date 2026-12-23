@@ -1,5 +1,7 @@
 // Edit, delete and save, the same for the flights, trains and hotels of a Trip.
 import { once, saveForm } from "./saves.js";
+import { setTripPassenger } from "./state.js";
+import { isFor, shownPassenger } from "./tripFilter.js";
 import { tripOfForm } from "./ui.js";
 
 const goneMessage = (kind) => `This ${kind} could not be loaded. Please reload and try again.`;
@@ -44,6 +46,7 @@ export function createRecordActions(deps, { kind, rows, editing, fill, read, cre
       const { token } = getState();
       const closed = await saveForm(event.target, `${kind}-overlay`, id, () => (id ? update(token, tripId, id, body) : create(token, tripId, body)));
       if (closed) runtime[editing] = null;
+      if (![body].flat().some(({ passengerNames }) => isFor(shownPassenger(), passengerNames))) setTripPassenger(""); // or it would not be listed
       await fullRefresh();
       renderApp();
     }

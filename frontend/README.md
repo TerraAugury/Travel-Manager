@@ -50,6 +50,7 @@ frontend/
 │   ├── trainConnection.js  Which trains belong together
 │   ├── trainDialog.js  Its markup; trainForm.js: fill and read; trainSearch.js, trainJourney.js: find one
 │   ├── tripEventTiles.js  The days of a Trip, and its hotel cards
+│   ├── tripFilter.js   Whose flights, trains and hotels of a Trip to show
 │   ├── tripHeader.js   Name, dates and menu of the selected Trip
 │   └── ui.js           Tabs, menus, dialogs and settings
 ├── functions/          Pages Functions: CSP nonce for /, API proxy

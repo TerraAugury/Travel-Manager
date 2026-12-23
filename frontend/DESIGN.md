@@ -401,6 +401,8 @@ The app header is one quiet line: the app's name and the Menu (user, Admin badge
 |---------|------|
 | Heading | The selected Trip's name, `28px`, bold, with `--chevron` in `--text-link`. A transparent native `<select>` lies over it and switches the Trip |
 | Below | Its dates and `"4 flights, 2 trains, 1 hotel"`, `15px`, `--text-secondary`. |
+| Passenger filter | Under the dates, only with two or more Passengers on the Trip: `"Everyone"` and a `.chip-button` per name in their color, most used first. The chosen name is filled with that color under `--ink-on-light`, `"Everyone"` with `--bg-elevated`; the others are outlines. One scrolling line to the edge of the screen on phones, wrapping from 900px (`src/tripFilter.js`) |
+| One Passenger chosen | Their passes, whole, with all who are on them, their hotels, and the counts of those. What has no Passenger is mentioned under the days: `"Not shown: 1 hotel without passengers."` Saving something they are not on, or merging a Trip, goes back to Everyone. The choice stays for the next Trip only if they are on it with others |
 | Under the days | `"Shared with …"`, a `.hint`, only when it is shared |
 | `⋯` menu | New trip, Share, Rename, Merge, Delete, Show past trips. Only the Owner sees Share, Rename, Merge and Delete, and Merge needs a second Trip of their own |
 | Add flight, Add train, Add hotel | Side by side, `.btn-tint` |
@@ -415,6 +417,7 @@ The app header is one quiet line: the app's name and the Menu (user, Admin badge
 | Way back | A `.hint` under the map while the Trip is not over: who does not end in the city where they started, `"No way back to Frankfurt yet: Anna, Ben"` |
 | Nights | A bar for each time away from home, one part per night: `--accent-teal` with a hotel, a dashed grey outline without, orange for nights still ahead in a Trip that has a hotel (`"3 still without a hotel"`), a thin line on the way. Home is where someone's first flight or train leaves. Nothing is claimed where the Trip does not say that someone was away, nor for more than 14 nights in a row without any hotel (`tripNights.js`) |
 | Booking codes | Each once, what it books, and Copy |
+| One Passenger chosen | All of it is theirs only. What has no Passenger is not on the map or among the codes, but counts as a way back or a hotel they may have |
 
 ---
 

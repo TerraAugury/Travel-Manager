@@ -1,4 +1,4 @@
-const CACHE = "tm-a1bd78294f26";
+const CACHE = "tm-a86e399d1baf";
 const STATIC = [
   "/apple-touch-icon.png",
   "/boot.css",
@@ -92,6 +92,7 @@ const STATIC = [
   "/src/trainJourney.js",
   "/src/trainSearch.js",
   "/src/tripEventTiles.js",
+  "/src/tripFilter.js",
   "/src/tripHeader.js",
   "/src/tripNights.js",
   "/src/tripShareSummary.js",

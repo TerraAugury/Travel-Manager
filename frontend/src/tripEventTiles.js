@@ -4,7 +4,8 @@ import { boardingPass, flightSummary } from "./flightCards.js";
 import { esc, eventElement } from "./html.js";
 import { boardingPasses } from "./passes.js";
 import { toTrain } from "./train.js";
-import { copyButton, copyClicked, count, daySection, drawRows, MORE } from "./rows.js";
+import { isFor } from "./tripFilter.js";
+import { copyButton, copyClicked, count, countLegs, daySection, drawRows, MORE } from "./rows.js";
 
 const NO_DAY = "No departure date"; // sorts after every ISO day
 const SHORT_DAY = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -39,13 +40,23 @@ function buildDays(passes, hotels) {
   return [...days].sort(([a], [b]) => a.localeCompare(b));
 }
 
-export function renderTripEvents({ flights, trains, hotels }, actions = {}, options = {}) {
+// With a Passenger chosen: what may be theirs too, as nobody said whose it is.
+function notShown(passes, hotels) {
+  const legs = passes.filter(({ passengers }) => !passengers.length).map((pass) => pass.legs[0]);
+  const stays = hotels.filter((hotel) => !hotel.passenger_names?.length).length;
+  const parts = [countLegs(legs), stays && count(stays, "hotel")].filter(Boolean);
+  return parts.length ? `<p class="hint">Not shown: ${parts.join(", ")} without passengers.</p>` : "";
+}
+
+// passenger: whose passes and hotels to list, "" for everyone's. A pass is shown whole, with all who are on it.
+export function renderTripEvents({ flights, trains, hotels, passenger = "" }, actions = {}, options = {}) {
   const list = document.getElementById("trip-events-list");
   if (!list) return;
   const confirmFn = options.confirmAction || confirmAction;
   const saved = [...(flights || []).map((row) => toFlight(row)), ...(trains || []).map((row) => toTrain(row))];
-  const days = buildDays(boardingPasses(saved), hotels);
-  drawRows(list, days.map(([day, rows]) => daySection(day, rows)).join("")
+  const passes = boardingPasses(saved);
+  const days = buildDays(passes.filter((pass) => isFor(passenger, pass.passengers)), (hotels || []).filter((hotel) => isFor(passenger, hotel.passenger_names)));
+  drawRows(list, days.map(([day, rows]) => daySection(day, rows)).join("") + (passenger ? notShown(passes, hotels) : "")
     || '<div class="tiles-empty">No flights, trains or hotels yet. Add the first one above.</div>');
   list.onclick = async (event) => {
     const target = eventElement(event);

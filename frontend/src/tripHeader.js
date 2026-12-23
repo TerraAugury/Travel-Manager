@@ -3,6 +3,7 @@ import { flightKey, keyed } from "./passes.js";
 import { isoDay, toFlight } from "./flight.js";
 import { getState, getVisibleTrips } from "./state.js";
 import { count, countLegs } from "./rows.js";
+import { isFor, shownPassenger } from "./tripFilter.js";
 import { toTrain } from "./train.js";
 
 const DATES = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -24,9 +25,12 @@ export function showNewTripForm(shown) {
 export function renderTripHeader() {
   const { trips, selectedTripId, flights, trains, hotels } = getState();
   const trip = trips.find((row) => row.id === selectedTripId);
-  const legs = keyed([...flights.map((row) => toFlight(row)), ...trains.map((row) => toTrain(row))]);
+  const passenger = shownPassenger();
+  const legs = keyed([...flights.map((row) => toFlight(row)), ...trains.map((row) => toTrain(row))])
+    .filter((leg) => isFor(passenger, leg.passengers));
+  const stays = hotels.filter((hotel) => isFor(passenger, hotel.passenger_names));
   const shown = new Map(legs.map((leg) => [flightKey(leg), leg])); // as many as the list shows
-  const parts = [countLegs([...shown.values()]), hotels.length && count(hotels.length, "hotel")];
+  const parts = [countLegs([...shown.values()]), stays.length && count(stays.length, "hotel")];
   setText("trip-title", trip ? trip.name || "Unnamed trip" : trips.length ? "No upcoming trips" : "No trips yet");
   setText("trip-dates", tripDates(trip));
   setText("trip-events-summary", trip ? parts.filter(Boolean).join(", ") : "");
