@@ -88,7 +88,7 @@ npx wrangler secret put TRANSITOUS_CONTACT    # trains: your email address or we
 
 ## Thanks
 
-Trains: [Transitous](https://transitous.org) and [its sources](https://transitous.org/sources/).
+Trains: [Transitous](https://transitous.org) and [its sources](https://transitous.org/sources/). Volunteers run it: [donate](https://transitous.org/donate/) if you use it.
 Icons: [Lucide](https://lucide.dev). Maps: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, drawn with [Leaflet](https://leafletjs.com).
 Airports: [OurAirports](https://ourairports.com/data/).
 
